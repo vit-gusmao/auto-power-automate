@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "classification": "runtime-observed-power-automate-import-attempt",
+  "observedAtUtc": "2026-11-27T09:08:24.162Z",
+  "environment": {
+    "name": "Contoso (default)",
+    "id": "Default-00000000-0000-0000-0000-000000000000"
+  },
+  "package": {
+    "path": "D:\\Auto-Power-Automate\\flow-artifacts\\package-adapter\\outputs\\release-20261127-0900-history\\history-d869dfc3e320887a.zip",
+    "sha256": "835b9b3241555a355c58b01a7c63784f270fe3c212890296e238d6c992a2e30f",
+    "requiredImportMode": "Update existing history flow"
+  },
+  "target": {
+    "flowId": "00000000-0000-0000-0000-000000000000",
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE"
+  },
+  "setup": {
+    "modeSelected": "Update",
+    "existingFlowSelected": true,
+    "connections": [
+      {
+        "resource": "Office 365 Outlook Connection",
+        "connectionName": "Outlook-Anexos",
+        "selected": true
+      },
+      {
+        "resource": "OneDrive for Business Connection",
+        "connectionName": "usuario@exemplo.com.br",
+        "selected": true
+      }
+    ]
+  },
+  "result": {
+    "status": "failed",
+    "imported": false,
+    "flowRunStarted": false,
+    "nativeError": "The power flow's logic app flow template was invalid. Unable to parse template language expression 'json(concat('{\"ok\":',string(and(equals(body('History_Parse_State')?['generation'],variables('FlowState')?['ContinuousStateGeneration']),equals(body('History_Parse_State_Pointer')?['stateFile'],last(split(variables('FlowState')?['ContinuousStateVersionPath'],'/')))),'}'))': expected token 'RightParenthesis' and actual 'EndOfData'.",
+    "nativeErrorCategory": "flow-template-expression-parse-error",
+    "uiMessage": "Import failed for one or more package resources. The flow resource could not be imported in Update mode."
+  },
+  "evidence": {
+    "source": "Power Automate import results and Import conflicts pane",
+    "screenshot": "D:\\Auto-Power-Automate\\mcp-playwright\\.runtime\\artifacts\\screenshot-1795770563174-18d572.png",
+    "detailsCapturedBy": "bounded read-only visible-text observation of the import-conflict section"
+  },
+  "redactions": {
+    "credentials": true,
+    "cookies": true,
+    "tokens": true,
+    "headers": true
+  }
+}

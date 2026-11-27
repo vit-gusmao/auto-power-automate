@@ -1,0 +1,110 @@
+{
+  "task": "T6-import-enable-continuous + mailbox cross-check",
+  "generated_local": "2026-11-27 07:27 (UTC-3); 2026-11-27T10:27Z",
+  "environment": "Default-00000000-0000-0000-0000-000000000000 (Contoso (default))",
+  "package": {
+    "path": "D:\\Auto-Power-Automate\\flow-artifacts\\simple\\continuous.zip",
+    "sha256_expected": "6b3754e9370af0549af37581538ef2a4adcbbd98cd137e35ff653329e00add77",
+    "sha256_observed": "6B3754E9370AF0549AF37581538EF2A4ADCBBD98CD137E35FF653329E00ADD77",
+    "sha256_match": true
+  },
+  "import": {
+    "method": "Power Automate import wizard, file upload via iframe input",
+    "flow_row_setup": "Create as new",
+    "flow_row_resource_name": "OUTLOOK_02_CONTINUO_ANEXOS_ONEDRIVE",
+    "connections": {
+      "Office 365 Outlook": "Outlook-Anexos (existing, selected during import)",
+      "OneDrive for Business": "usuario@exemplo.com.br (existing, selected during import)"
+    },
+    "import_button_clicked": true,
+    "result_text_verbatim": "OUTLOOK_02_CONTINUO_ANEXOS_ONEDRIVE\n All package resources were successfully imported.\nThe flow has been created successfully. Run the flow to make sure its working. Open flow",
+    "error": null,
+    "script": "scratchpad/pw/t6-import-new.js",
+    "log_tag": "t6-import-2026-11-27T1017"
+  },
+  "new_flow": {
+    "display_name": "OUTLOOK_02_CONTINUO_ANEXOS_ONEDRIVE",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "details_url": "https://make.powerautomate.com/environments/Default-00000000-0000-0000-0000-000000000000/flows/00000000-0000-0000-0000-000000000000/details",
+    "created": "Nov 27, 2026, 07:19 AM",
+    "modified_after_enable": "Nov 27, 2026, 07:20 AM",
+    "status_before_enable": "Off (not separately captured; import result reported creation only)",
+    "status_after_enable_and_reload": "On",
+    "enable_method": "Turn on switch on details page (role=switch), reloaded and read Status",
+    "enable_script": "scratchpad/pw/t6-enable.js",
+    "connections_on_details_page": ["Office 365 Outlook", "usuario@exemplo.com.br"],
+    "primary_owner": "USUARIO",
+    "type": "Automated"
+  },
+  "flow_checker": {
+    "method": "Flow checker command bar button on details page (read-only, no editor opened, no save)",
+    "errors_verbatim": "Errors (0)",
+    "warnings_verbatim": "Warnings (0)",
+    "script": "scratchpad/pw/t6-checker-details.js",
+    "log_tag": "t6-checker-details-2026-11-27T1020"
+  },
+  "history_flow": {
+    "id": "00000000-0000-0000-0000-000000000000",
+    "touched_in_t6": false,
+    "note": "All t6 scripts refuse this ID; no navigation or action performed on it in this task."
+  },
+  "mailbox_cross_check": {
+    "method": "outlook.cloud.microsoft/mail (redirect from outlook.office.com/mail), read-only: folder list views, Filtrar > 'Com arquivos' filter (then reset to 'Tudo'), search box 'hasattachments:yes'. No message opened, no send/delete/move/archive.",
+    "script": "scratchpad/pw/t6-mail-counts3.js",
+    "log_tag": "t6-mail-counts3-2026-11-27T1025",
+    "folders": {
+      "Caixa de Entrada (Inbox)": {
+        "rows_unfiltered": 1,
+        "rows_with_attachment_flag_unfiltered": 1,
+        "rows_with_com_arquivos_filter": 1,
+        "attachment_row": {
+          "received_local": "Thu 22:58 (26 Nov 2026, local UTC-3)",
+          "subject": "tththjyjk",
+          "attachments_preview": "arte-da-guerra.pdf +4 (5 attachments)"
+        }
+      },
+      "Itens Enviados (Sent Items)": {
+        "rows_unfiltered": 1,
+        "rows_with_attachment_flag_unfiltered": 1,
+        "rows_with_com_arquivos_filter": 0,
+        "conflict": "Unfiltered row shows attachments 'arte-da-guerra.pdf +4'; 'Com arquivos' filter shows empty state 'Nenhuma mensagem com arquivos' (screenshot t6-mail-counts3-2026-11-27T1025-Itens_Enviados-comarquivos.png). Unresolved.",
+        "sent_item_row": {
+          "sent_local": "Thu 22:48 (26 Nov 2026, local UTC-3)",
+          "subject": "Teste",
+          "attachments_preview": "arte-da-guerra.pdf +4 (5 attachments)"
+        }
+      },
+      "Arquivo Morto (Archive)": {
+        "rows_unfiltered": 0,
+        "rows_with_attachment_flag_unfiltered": 0,
+        "rows_with_com_arquivos_filter": 0
+      }
+    },
+    "search_hasattachments_yes": {
+      "scope_visible_in_ui": "not determined (no scope text captured)",
+      "results": 1,
+      "result_row_subject": "Teste",
+      "result_row_date": "Thu 22:48 (26 Nov 2026, local UTC-3)",
+      "note": "Search returned only the Sent Items message; the Inbox attachment message (22:58) was not in the result list. Inconsistent with the folder views; unresolved."
+    }
+  },
+  "expected_vs_observed": {
+    "expected_by_task": "5 attachments, all arte-da-guerra.pdf, received 2026-11-27 ~01:57-01:58 UTC (= 22:57-22:58 local 26 Nov)",
+    "observed": "One Inbox message at Thu 22:58 local with arte-da-guerra.pdf +4 (5 attachments in one message). Time window and attachment count match; the count is 1 message with 5 files, not 5 messages.",
+    "match": "partial: time window and attachment count (5 files) match; message count differs (1 message), and the Sent Items message at 22:48 with the same attachment set was also present, which the expectation did not mention."
+  },
+  "screenshots": [
+    "scratchpad/pw/t6-import-2026-11-27T1017-01-uploaded.png",
+    "scratchpad/pw/t6-import-2026-11-27T1017-04-flow-panel-before-save.png",
+    "scratchpad/pw/t6-import-2026-11-27T1017-08-pre-import.png",
+    "scratchpad/pw/t6-import-2026-11-27T1017-09-result.png",
+    "scratchpad/pw/t6-enable-2026-11-27T1018.png",
+    "scratchpad/pw/t6-checker-details-2026-11-27T1020.png",
+    "scratchpad/pw/t6-mail-counts3-2026-11-27T1025-Itens_Enviados-comarquivos.png"
+  ],
+  "risks": [
+    "Flow OUTLOOK_02_CONTINUO_ANEXOS_ONEDRIVE is now ON; its trigger may process new incoming mail and write to OneDrive.",
+    "Mailbox search and folder filter disagree for the Sent Items attachment message; Outlook filter may depend on index state.",
+    "Flow checker read was taken on the details page; the designer was not opened in this task."
+  ]
+}

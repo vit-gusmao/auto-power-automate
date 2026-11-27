@@ -1,0 +1,909 @@
+{
+  "schemaVersion": 1,
+  "status": "COMPLETE",
+  "completeness": "CONTRACTS_BOUND_RUNTIME_IMPORT_PENDING",
+  "deployed": false,
+  "evidence": {
+    "exportPath": "../../native-export/OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE-package_20261127060133.zip",
+    "exportSha256": "c6aef3b045a5c630efd9bd3d085a9b18ce55cf23ece421dd4876fbe7ce748f1c",
+    "supplementalExports": [
+      {
+        "path": "../../native-export/OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE-package_20261127075254.zip",
+        "sha256": "a1753e6fc32e021360e9f1c055c0c450db01ca3a68bc877c2211bfe1ee72b067",
+        "purpose": "Observed OneDrive CreateFile/GetFileContentByPath templates; not a complete flow binding export."
+      }
+    ],
+    "observedRunId": "<RUN_ID>",
+    "verifiedAtUtc": "2026-11-27T08:22:56.792Z",
+    "tenantMailbox": "usuario@exemplo.com.br",
+    "environment": {
+      "id": "envDefault-00000000-0000-0000-0000-000000000000",
+      "name": "Default"
+    },
+    "runtimeObservations": [
+      {
+        "runId": "<RUN_ID>",
+        "action": "Create_file_1",
+        "outcome": "Succeeded",
+        "envelope": {
+          "statusCode": 200,
+          "bodyType": "object",
+          "bodyFieldNames": [
+            "Id",
+            "Name",
+            "NameNoExt",
+            "DisplayName",
+            "Path",
+            "Size",
+            "MediaType",
+            "IsFolder",
+            "ETag",
+            "FileLocator",
+            "Level"
+          ]
+        },
+        "knownPointers": {
+          "statusCode": "/statusCode",
+          "fileId": "/body/Id",
+          "path": "/body/Path"
+        },
+        "limitation": "Create returned metadata; the linked GetFileContentByPath action supplies separate content/readback evidence."
+      },
+      {
+        "runId": "<RUN_ID>",
+        "action": "Get_file_content_using_path",
+        "outcome": "Succeeded",
+        "envelope": {
+          "statusCode": 200,
+          "bodyType": "object",
+          "contentType": "application/octet-stream",
+          "bodyFieldNames": [
+            "$content-type",
+            "$content"
+          ],
+          "decodedLength": 75,
+          "decodedSha256": "afe6ad9aeaa40187fe7099265c88ea8e7e8e4557355ea385f31e6a7e978e20c4"
+        },
+        "knownPointers": {
+          "statusCode": "/statusCode",
+          "binaryBase64": "/body/$content",
+          "controlFileJson": "/body/$content"
+        },
+        "verification": "Base64-decoded 75 bytes equal the Create_file_1 input byte-for-byte; SHA-256 afe6ad9aeaa40187fe7099265c88ea8e7e8e4557355ea385f31e6a7e978e20c4 on both sides."
+      },
+      {
+        "runId": "<RUN_ID>",
+        "action": "Get_file_content_using_path",
+        "outcome": "Failed with observed connector response",
+        "envelope": {
+          "statusCode": 404,
+          "bodyFieldNames": [
+            "status",
+            "message"
+          ],
+          "messagePrefix": "File not found"
+        },
+        "knownPointers": {
+          "statusCode": "/statusCode"
+        },
+        "limitation": "Only exact 404 classifies as absent; auth, parse, timeout, and other statuses remain failures."
+      }
+    ],
+    "templateSources": {
+      "graphHttpAndMetadata": {
+        "path": "../native-donors/history-definition.json",
+        "sourceExportSha256": "c6aef3b045a5c630efd9bd3d085a9b18ce55cf23ece421dd4876fbe7ce748f1c",
+        "actions": [
+          "Send_an_HTTP_request",
+          "Get_file_metadata_using_path"
+        ]
+      },
+      "oneDriveCreateAndRead": {
+        "path": "../../native-export/package-inspection-20261127075254/Microsoft.Flow/flows/00000000-0000-0000-0000-000000000000/definition.json",
+        "sourceExportSha256": "a1753e6fc32e021360e9f1c055c0c450db01ca3a68bc877c2211bfe1ee72b067",
+        "actions": [
+          "Create_file_1",
+          "Get_file_content_using_path"
+        ]
+      }
+    }
+  },
+  "environment": {
+    "id": "envDefault-00000000-0000-0000-0000-000000000000",
+    "name": "Default",
+    "verified": true
+  },
+  "connections": {
+    "outlook": {
+      "referenceName": "shared_office365",
+      "connectionId": "shared_office365",
+      "verified": true,
+      "account": "usuario@exemplo.com.br"
+    },
+    "oneDrive": {
+      "referenceName": "shared_onedriveforbusiness",
+      "connectionId": "shared_onedriveforbusiness",
+      "verified": true,
+      "account": "usuario@exemplo.com.br"
+    }
+  },
+  "directories": {
+    "/email-automacao": {
+      "verified": true,
+      "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+      "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+      "observedAtUtc": "2026-11-27T08:22:56.792Z"
+    },
+    "/email-automacao/_controle": {
+      "verified": true,
+      "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+      "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+      "observedAtUtc": "2026-11-27T08:22:56.792Z"
+    },
+    "/email-automacao/_controle/registro": {
+      "verified": true,
+      "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+      "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+      "observedAtUtc": "2026-11-27T08:22:56.792Z"
+    },
+    "/email-automacao/_controle/estado": {
+      "verified": true,
+      "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+      "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+      "observedAtUtc": "2026-11-27T08:22:56.792Z"
+    },
+    "/email-automacao/_auditoria": {
+      "verified": true,
+      "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+      "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+      "observedAtUtc": "2026-11-27T08:22:56.792Z"
+    }
+  },
+  "flowTemplates": {
+    "history": {
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {}
+    },
+    "continuous": {
+      "triggerProvenance": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-workflow-actions-triggers#recurrence-trigger",
+        "description": "WDL built-in Recurrence trigger; Microsoft Learn documents type, frequency, interval, startTime, timeZone, and schedule schema."
+      },
+      "triggers": {
+        "Recurrence": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Minute",
+            "interval": 5,
+            "timeZone": "UTC"
+          }
+        }
+      },
+      "actions": {}
+    }
+  },
+  "actions": {
+    "graphListMessagesHistory": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphListMessagesWindowReceived": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphListMessagesWindowSent": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphListMessagesSweep": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphListAttachments": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphGetFileAttachment": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "graphGetItemAttachment": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "Uri": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+            "Method": "GET",
+            "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+            "ContentType": "application/json"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+            "connectionName": "shared_office365",
+            "operationId": "HttpRequest"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "outlook",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_office365"
+      },
+      "methodSlot": {
+        "pointer": "/inputs/parameters/Method",
+        "expected": "GET"
+      },
+      "slots": {
+        "requestUri": {
+          "pointer": "/inputs/parameters/Uri",
+          "expected": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1",
+          "token": "https://graph.microsoft.com/v1.0/me/messages?$select=id&$top=1"
+        },
+        "requestHeaders": {
+          "pointer": "/inputs/parameters/CustomHeader1",
+          "expected": "Prefer: IdType=\"ImmutableId\"",
+          "token": "Prefer: IdType=\"ImmutableId\""
+        }
+      }
+    },
+    "oneDriveCreateFile": {
+      "template": {
+        "runAfter": {
+          "Get_file_metadata_using_path": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "folderPath": "/email-automacao/_auditoria",
+            "name": "luna-poc-20261127-0734.json",
+            "body": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "CreateFile"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        },
+        "runtimeConfiguration": {
+          "contentTransfer": {
+            "transferMode": "Chunked"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "folderPath": {
+          "pointer": "/inputs/parameters/folderPath",
+          "expected": "/email-automacao/_auditoria",
+          "token": "/email-automacao/_auditoria"
+        },
+        "fileName": {
+          "pointer": "/inputs/parameters/name",
+          "expected": "luna-poc-20261127-0734.json",
+          "token": "luna-poc-20261127-0734.json"
+        },
+        "fileContent": {
+          "pointer": "/inputs/parameters/body",
+          "expected": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}",
+          "token": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}"
+        }
+      }
+    },
+    "oneDriveCreateControlFile": {
+      "template": {
+        "runAfter": {
+          "Get_file_metadata_using_path": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "folderPath": "/email-automacao/_auditoria",
+            "name": "luna-poc-20261127-0734.json",
+            "body": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "CreateFile"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        },
+        "runtimeConfiguration": {
+          "contentTransfer": {
+            "transferMode": "Chunked"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "folderPath": {
+          "pointer": "/inputs/parameters/folderPath",
+          "expected": "/email-automacao/_auditoria",
+          "token": "/email-automacao/_auditoria"
+        },
+        "fileName": {
+          "pointer": "/inputs/parameters/name",
+          "expected": "luna-poc-20261127-0734.json",
+          "token": "luna-poc-20261127-0734.json"
+        },
+        "fileContent": {
+          "pointer": "/inputs/parameters/body",
+          "expected": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}",
+          "token": "{\"poc\":\"outlook-onedrive\",\"revision\":1,\"createdUtc\":\"2026-11-27T07:35:00Z\"}"
+        }
+      }
+    },
+    "oneDriveGetContent": {
+      "template": {
+        "runAfter": {
+          "Create_file_1": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "path": "/email-automacao/_auditoria/luna-poc-20261127-0734.json",
+            "inferContentType": false
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "GetFileContentByPath"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "path": {
+          "pointer": "/inputs/parameters/path",
+          "expected": "/email-automacao/_auditoria/luna-poc-20261127-0734.json",
+          "token": "/email-automacao/_auditoria/luna-poc-20261127-0734.json"
+        }
+      }
+    },
+    "oneDriveGetMetadata": {
+      "template": {
+        "runAfter": {
+          "Send_an_HTTP_request": [
+            "Succeeded"
+          ]
+        },
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "path": "/email-automacao"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "GetFileMetadataByPath"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "path": {
+          "pointer": "/inputs/parameters/path",
+          "expected": "/email-automacao",
+          "token": "/email-automacao"
+        }
+      }
+    },
+    "oneDriveUpdateFile": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "id": "__DOCUMENTED_oneDriveUpdateFile_FILE_ID__",
+            "body": "__DOCUMENTED_oneDriveUpdateFile_BINARY_CONTENT__"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "UpdateFile"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "provenance": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/connectors/onedriveforbusinessconnector/#update-file",
+        "operationId": "UpdateFile"
+      },
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "fileId": {
+          "pointer": "/inputs/parameters/id",
+          "expected": "__DOCUMENTED_oneDriveUpdateFile_FILE_ID__",
+          "token": "__DOCUMENTED_oneDriveUpdateFile_FILE_ID__"
+        },
+        "fileContent": {
+          "pointer": "/inputs/parameters/body",
+          "expected": "__DOCUMENTED_oneDriveUpdateFile_BINARY_CONTENT__",
+          "token": "__DOCUMENTED_oneDriveUpdateFile_BINARY_CONTENT__"
+        }
+      }
+    },
+    "oneDriveUpdateControlFile": {
+      "template": {
+        "runAfter": {},
+        "type": "OpenApiConnection",
+        "inputs": {
+          "parameters": {
+            "id": "__DOCUMENTED_oneDriveUpdateControlFile_FILE_ID__",
+            "body": "__DOCUMENTED_oneDriveUpdateControlFile_BINARY_CONTENT__"
+          },
+          "host": {
+            "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+            "connectionName": "shared_onedriveforbusiness",
+            "operationId": "UpdateFile"
+          },
+          "authentication": {
+            "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+            "type": "Raw"
+          }
+        }
+      },
+      "connector": "oneDrive",
+      "provenance": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/connectors/onedriveforbusinessconnector/#update-file",
+        "operationId": "UpdateFile"
+      },
+      "connectionSlot": {
+        "pointer": "/inputs/host/connectionName",
+        "expected": "shared_onedriveforbusiness"
+      },
+      "slots": {
+        "fileId": {
+          "pointer": "/inputs/parameters/id",
+          "expected": "__DOCUMENTED_oneDriveUpdateControlFile_FILE_ID__",
+          "token": "__DOCUMENTED_oneDriveUpdateControlFile_FILE_ID__"
+        },
+        "fileContent": {
+          "pointer": "/inputs/parameters/body",
+          "expected": "__DOCUMENTED_oneDriveUpdateControlFile_BINARY_CONTENT__",
+          "token": "__DOCUMENTED_oneDriveUpdateControlFile_BINARY_CONTENT__"
+        }
+      }
+    }
+  },
+  "probes": {
+    "graphNextLinkAbsolute": "PASS",
+    "immutableIdHeader": "PASS",
+    "binaryReadback": "PASS",
+    "exactByteCompare": "PASS",
+    "metadata404Sentinel": "PASS",
+    "metadata404RunId": "<RUN_ID>",
+    "fileAttachmentContentBytes": "NO_SAMPLE",
+    "itemAttachmentMime": "UNRESOLVED",
+    "referenceAttachment": "UNRESOLVED"
+  },
+  "bootstrap": {
+    "cleanStoreVerified": true,
+    "evidenceKind": "observed-ui",
+    "evidencePath": "../../poc-observations/evidence-bootstrap-ui-20261127.json",
+    "evidenceSha256": "43a1bc797640373191dcc0440d386e2f43d2dd454dccac2742ca50eaebd47383",
+    "verifiedAtUtc": "2026-11-27T08:22:56.792Z",
+    "scope": "My files/email-automacao/_controle",
+    "itemCounts": {
+      "/email-automacao/_controle/estado": 0,
+      "/email-automacao/_controle/registro": 0
+    },
+    "writesPerformed": false
+  },
+  "selectors": {
+    "evidenceRunId": "<RUN_ID>",
+    "provenance": {
+      "messageCollection": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/user-list-messages?view=graph-rest-1.0",
+        "jsonPointer": "/body/value"
+      },
+      "nextLink": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/paging?view=graph-rest-1.0",
+        "jsonPointer": "/body/@odata.nextLink"
+      },
+      "attachmentCollection": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/message-list-attachments?view=graph-rest-1.0",
+        "jsonPointer": "/body/value"
+      },
+      "attachmentType": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/attachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/@odata.type"
+      },
+      "immutableMessageId": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/id",
+        "immutableHeader": "Prefer: IdType=\"ImmutableId\""
+      },
+      "immutableAttachmentId": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/attachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/id"
+      },
+      "attachmentName": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/attachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/name"
+      },
+      "contentType": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/fileattachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/contentType"
+      },
+      "sizeBytes": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/attachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/size"
+      },
+      "isInline": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/fileattachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/isInline"
+      },
+      "contentId": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/fileattachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/value/*/contentId"
+      },
+      "fileContentBase64": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/graph/api/resources/fileattachment?view=graph-rest-1.0",
+        "jsonPointer": "/body/contentBytes",
+        "runtimeGate": "canonical-base64-roundtrip"
+      },
+      "destinationBinaryBase64": {
+        "kind": "observed",
+        "runId": "<RUN_ID>",
+        "jsonPointer": "/body/$content"
+      },
+      "controlFileJson": {
+        "kind": "observed",
+        "runId": "<RUN_ID>",
+        "jsonPointer": "/body/$content",
+        "decoding": "base64ToString then json"
+      },
+      "metadataFileId": {
+        "kind": "documented",
+        "url": "https://learn.microsoft.com/en-us/connectors/onedriveforbusinessconnector/#get-file-metadata-using-path",
+        "jsonPointer": "/body/Id"
+      },
+      "metadataStatusCode": {
+        "kind": "observed",
+        "runId": "<RUN_ID>",
+        "jsonPointer": "/statusCode",
+        "observed404": true
+      }
+    },
+    "messageCollection": "body('{action}')?['value']",
+    "nextLink": "body('{action}')?['@odata.nextLink']",
+    "attachmentCollection": "body('{action}')?['value']",
+    "attachmentType": "items('{item}')?['@odata.type']",
+    "immutableMessageId": "items('{item}')?['id']",
+    "immutableAttachmentId": "items('{item}')?['id']",
+    "attachmentName": "items('{item}')?['name']",
+    "contentType": "items('{item}')?['contentType']",
+    "sizeBytes": "items('{item}')?['size']",
+    "isInline": "items('{item}')?['isInline']",
+    "contentId": "items('{item}')?['contentId']",
+    "fileContentBase64": "body('{action}')?['contentBytes']",
+    "destinationBinaryBase64": "body('{action}')?['$content']",
+    "controlFileJson": "json(base64ToString(body('{action}')?['$content']))",
+    "metadataFileId": "body('{action}')?['Id']",
+    "metadataStatusCode": "outputs('{action}')?['statusCode']"
+  },
+  "missingEvidence": [
+    "No target-mailbox fileAttachment sample was available. Graph contentBytes remains documented and protected by a canonical base64 round-trip; validate a real file attachment before declaring history complete.",
+    "ItemAttachment MIME codec remains unresolved. Item attachments stay fail-closed and block history completion until proven and redeployed.",
+    "ReferenceAttachment is unresolved and must be classified as unresolved; it is not copied.",
+    "OneDrive UpdateFile uses the official connector operation contract and the observed v2 connection host; it still requires native import validation and a runtime canary before operational completion.",
+    "The observed 75-byte fixture proves a basic Create/GetContent round-trip only; it does not prove arbitrary file sizes, all attachment types, or native import/deployment."
+  ]
+}

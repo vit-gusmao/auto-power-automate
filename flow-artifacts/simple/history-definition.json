@@ -1,0 +1,402 @@
+{
+  "name": "00000000-0000-0000-0000-000000000000",
+  "id": "/providers/Microsoft.Flow/flows/00000000-0000-0000-0000-000000000000",
+  "type": "Microsoft.Flow/flows",
+  "properties": {
+    "apiId": "/providers/Microsoft.PowerApps/apis/shared_logicflows",
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE",
+    "definition": {
+      "metadata": {
+        "workflowEntityId": null,
+        "processAdvisorMetadata": null,
+        "flowChargedByPaygo": null,
+        "flowclientsuspensionreason": "None",
+        "flowclientsuspensiontime": null,
+        "flowclientsuspensionreasondetails": null,
+        "creator": {
+          "id": "00000000-0000-0000-0000-000000000000",
+          "type": "User",
+          "tenantId": "00000000-0000-0000-0000-000000000000"
+        },
+        "provisioningMethod": "FromDefinition",
+        "failureAlertSubscription": true,
+        "clientLastModifiedTime": "2026-11-27T07:50:06.9831437Z",
+        "lastModifiedBy": "00000000-0000-0000-0000-000000000000",
+        "connectionKeySavedTimeKey": "2026-11-27T07:50:06.9831437Z",
+        "creationSource": "Portal",
+        "modifiedSources": "Portal"
+      },
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        }
+      },
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {},
+              "required": []
+            }
+          }
+        }
+      },
+      "actions": {
+        "Init_NextLink": {
+          "runAfter": {},
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "NextLink",
+                "type": "string",
+                "value": "https://graph.microsoft.com/v1.0/me/messages?$filter=hasAttachments%20eq%20true&$select=id,receivedDateTime,subject&$top=50"
+              }
+            ]
+          }
+        },
+        "Init_Saved": {
+          "runAfter": {
+            "Init_NextLink": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Saved",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Init_Failed": {
+          "runAfter": {
+            "Init_Saved": [
+              "Succeeded"
+            ]
+          },
+          "type": "InitializeVariable",
+          "inputs": {
+            "variables": [
+              {
+                "name": "Failed",
+                "type": "integer",
+                "value": 0
+              }
+            ]
+          }
+        },
+        "Ate_acabar_paginas": {
+          "runAfter": {
+            "Init_Failed": [
+              "Succeeded"
+            ]
+          },
+          "type": "Until",
+          "expression": "@equals(variables('NextLink'), '')",
+          "limit": {
+            "count": 5000,
+            "timeout": "P30D"
+          },
+          "actions": {
+            "Get_Page": {
+              "runAfter": {},
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "Uri": "@variables('NextLink')",
+                  "Method": "GET",
+                  "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+                  "ContentType": "application/json"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "connectionName": "shared_office365",
+                  "operationId": "HttpRequest"
+                },
+                "authentication": {
+                  "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                  "type": "Raw"
+                }
+              }
+            },
+            "For_each_message": {
+              "runAfter": {
+                "Get_Page": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Foreach",
+              "foreach": "@body('Get_Page')?['value']",
+              "actions": {
+                "Scope_Message": {
+                  "runAfter": {},
+                  "type": "Scope",
+                  "actions": {
+                    "Get_Attachments": {
+                      "runAfter": {},
+                      "type": "OpenApiConnection",
+                      "inputs": {
+                        "parameters": {
+                          "Uri": "@concat('https://graph.microsoft.com/v1.0/me/messages/', items('For_each_message')?['id'], '/attachments?$select=id,name,isInline,contentType,size')",
+                          "Method": "GET",
+                          "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+                          "ContentType": "application/json"
+                        },
+                        "host": {
+                          "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                          "connectionName": "shared_office365",
+                          "operationId": "HttpRequest"
+                        },
+                        "authentication": {
+                          "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                          "type": "Raw"
+                        }
+                      }
+                    },
+                    "Filter_Attachments": {
+                      "runAfter": {
+                        "Get_Attachments": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Query",
+                      "inputs": {
+                        "from": "@body('Get_Attachments')?['value']",
+                        "where": "@and(not(equals(item()?['isInline'], true)), not(equals(item()?['@odata.type'], '#microsoft.graph.referenceAttachment')))"
+                      }
+                    },
+                    "For_each_attachment": {
+                      "runAfter": {
+                        "Filter_Attachments": [
+                          "Succeeded"
+                        ]
+                      },
+                      "type": "Foreach",
+                      "foreach": "@range(0, length(body('Filter_Attachments')))",
+                      "actions": {
+                        "Compose_Att": {
+                          "runAfter": {},
+                          "type": "Compose",
+                          "inputs": "@body('Filter_Attachments')[items('For_each_attachment')]"
+                        },
+                        "Compose_SafeName": {
+                          "runAfter": {
+                            "Compose_Att": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "Compose",
+                          "inputs": "@replace(replace(replace(replace(replace(replace(replace(replace(replace(coalesce(outputs('Compose_Att')?['name'], 'anexo'), '\\', '_'), '/', '_'), ':', '_'), '*', '_'), '?', '_'), '\"', '_'), '<', '_'), '>', '_'), '|', '_')"
+                        },
+                        "Compose_Name": {
+                          "runAfter": {
+                            "Compose_SafeName": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "Compose",
+                          "inputs": "@concat(formatDateTime(items('For_each_message')?['receivedDateTime'], 'yyyyMMdd-HHmmss'), '_', string(add(items('For_each_attachment'), 1)), '_', outputs('Compose_SafeName'), if(equals(outputs('Compose_Att')?['@odata.type'], '#microsoft.graph.itemAttachment'), '.eml', ''))"
+                        },
+                        "Get_Content": {
+                          "runAfter": {
+                            "Compose_Name": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "Uri": "@concat('https://graph.microsoft.com/v1.0/me/messages/', items('For_each_message')?['id'], '/attachments/', outputs('Compose_Att')?['id'], '/$value')",
+                              "Method": "GET",
+                              "CustomHeader1": "Prefer: IdType=\"ImmutableId\"",
+                              "ContentType": "application/json"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                              "connectionName": "shared_office365",
+                              "operationId": "HttpRequest"
+                            },
+                            "authentication": {
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                              "type": "Raw"
+                            }
+                          }
+                        },
+                        "Create_File": {
+                          "runAfter": {
+                            "Get_Content": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "folderPath": "/email-automacao",
+                              "name": "@outputs('Compose_Name')",
+                              "body": "@body('Get_Content')"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                              "connectionName": "shared_onedriveforbusiness",
+                              "operationId": "CreateFile"
+                            },
+                            "authentication": {
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                              "type": "Raw"
+                            }
+                          },
+                          "runtimeConfiguration": {
+                            "contentTransfer": {
+                              "transferMode": "Chunked"
+                            }
+                          }
+                        },
+                        "Incr_Saved": {
+                          "runAfter": {
+                            "Create_File": [
+                              "Succeeded"
+                            ]
+                          },
+                          "type": "IncrementVariable",
+                          "inputs": {
+                            "name": "Saved",
+                            "value": 1
+                          }
+                        },
+                        "Check_Existing": {
+                          "runAfter": {
+                            "Create_File": [
+                              "Failed"
+                            ]
+                          },
+                          "type": "OpenApiConnection",
+                          "inputs": {
+                            "parameters": {
+                              "path": "@concat('/email-automacao/', outputs('Compose_Name'))"
+                            },
+                            "host": {
+                              "apiId": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+                              "connectionName": "shared_onedriveforbusiness",
+                              "operationId": "GetFileMetadataByPath"
+                            },
+                            "authentication": {
+                              "value": "@json(decodeBase64(triggerOutputs().headers['X-MS-APIM-Tokens']))['$ConnectionKey']",
+                              "type": "Raw"
+                            }
+                          }
+                        },
+                        "Incr_Failed": {
+                          "runAfter": {
+                            "Check_Existing": [
+                              "Failed"
+                            ]
+                          },
+                          "type": "IncrementVariable",
+                          "inputs": {
+                            "name": "Failed",
+                            "value": 1
+                          }
+                        },
+                        "Incr_Failed_Download": {
+                          "runAfter": {
+                            "Get_Content": [
+                              "Failed"
+                            ]
+                          },
+                          "type": "IncrementVariable",
+                          "inputs": {
+                            "name": "Failed",
+                            "value": 1
+                          }
+                        }
+                      },
+                      "runtimeConfiguration": {
+                        "concurrency": {
+                          "repetitions": 1
+                        }
+                      }
+                    }
+                  }
+                },
+                "Incr_Failed_Message": {
+                  "runAfter": {
+                    "Scope_Message": [
+                      "Failed"
+                    ]
+                  },
+                  "type": "IncrementVariable",
+                  "inputs": {
+                    "name": "Failed",
+                    "value": 1
+                  }
+                }
+              },
+              "runtimeConfiguration": {
+                "concurrency": {
+                  "repetitions": 1
+                }
+              }
+            },
+            "Set_NextLink": {
+              "runAfter": {
+                "For_each_message": [
+                  "Succeeded",
+                  "Failed"
+                ]
+              },
+              "type": "SetVariable",
+              "inputs": {
+                "name": "NextLink",
+                "value": "@coalesce(body('Get_Page')?['@odata.nextLink'], '')"
+              }
+            }
+          }
+        },
+        "Compose_Resumo": {
+          "runAfter": {
+            "Ate_acabar_paginas": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@concat('saved=', string(variables('Saved')), ' failed=', string(variables('Failed')))"
+        }
+      },
+      "outputs": {}
+    },
+    "connectionReferences": {
+      "shared_office365": {
+        "connectionName": "shared-office365-00000000-0000-0000-0000-000000000001",
+        "source": "Invoker",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_office365",
+        "tier": "NotSpecified",
+        "apiName": "office365",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      },
+      "shared_onedriveforbusiness": {
+        "connectionName": "shared-onedriveforbu-00000000-0000-0000-0000-000000000002",
+        "source": "Invoker",
+        "id": "/providers/Microsoft.PowerApps/apis/shared_onedriveforbusiness",
+        "tier": "NotSpecified",
+        "apiName": "onedriveforbusiness",
+        "isProcessSimpleApiReferenceConversionAlreadyDone": false
+      }
+    },
+    "flowFailureAlertSubscribed": false,
+    "isManaged": false
+  }
+}

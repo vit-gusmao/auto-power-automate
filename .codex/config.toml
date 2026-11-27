@@ -1,0 +1,13 @@
+[mcp_servers.power_automate_playwright]
+enabled = true
+required = false
+command = "C:/Program Files/nodejs/node.exe"
+args = ["D:/Auto-Power-Automate/mcp-playwright/dist/src/index.js"]
+cwd = "D:/Auto-Power-Automate/mcp-playwright"
+startup_timeout_sec = 20
+tool_timeout_sec = 60
+supports_parallel_tool_calls = false
+
+[mcp_servers.power_automate_playwright.env]
+CDP_ENDPOINT = "http://127.0.0.1:9222"
+BROWSER_UPLOAD_ALLOW_DIR = "D:/Auto-Power-Automate/flow-artifacts/simple"

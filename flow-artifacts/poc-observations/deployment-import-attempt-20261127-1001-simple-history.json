@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "classification": "runtime-observed-power-automate-import",
+  "observedAtUtc": "2026-11-27T10:02:16Z",
+  "timezoneNote": "Flow details page displays local time (Modified Nov 27, 07:03 AM, consistent with UTC-3). Filename uses UTC (1001).",
+  "environment": {
+    "name": "Contoso (default)",
+    "id": "Default-00000000-0000-0000-0000-000000000000"
+  },
+  "package": {
+    "path": "D:\\Auto-Power-Automate\\flow-artifacts\\simple\\history.zip",
+    "sha256": "415a6711a30b57a6fdc0df4d638ab4e8419eeef6779785aad5d0416b438d971a",
+    "sha256Verified": true,
+    "packageName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE-POC-20261127-v2",
+    "requiredImportMode": "Update existing history flow"
+  },
+  "target": {
+    "flowId": "00000000-0000-0000-0000-000000000000",
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE"
+  },
+  "mode": "Update",
+  "steps": [
+    "Opened https://make.powerautomate.com/environments/Default-00000000-0000-0000-0000-000000000000/flows/import in a new page.",
+    "Import UI is in an iframe (make.powerapps.com); uploaded package via setInputFiles on input[type=file][accept=.zip] in that frame.",
+    "Upload: 'Your package was uploaded successfully.'",
+    "Flow row: opened Import setup panel. Setup dropdown was Update (preselected); Save disabled. Reselected Create as new, then Update; clicked existing flow OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE in the panel list. Save became enabled and was clicked. This resolved the Import-disabled state.",
+    "Outlook-Anexos row: selected connection Outlook-Anexos in side panel; Save clicked.",
+    "OneDrive row: selected connection usuario@exemplo.com.br in side panel; Save clicked.",
+    "Pre-Import check: wizard Import button found, disabled=false.",
+    "Clicked wizard Import (button.import-package-confirm) once.",
+    "Result banner captured (see resultText). Import reported success.",
+    "Opened flow details page (read-only). Did not run or test the flow."
+  ],
+  "connectionsChosen": [
+    { "resource": "Office 365 Outlook Connection", "connectionName": "Outlook-Anexos", "selected": true },
+    { "resource": "OneDrive for Business Connection", "connectionName": "usuario@exemplo.com.br", "selected": true }
+  ],
+  "status": "imported",
+  "imported": true,
+  "resultText": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE-POC-20261127-v2\n All package resources were successfully imported.\nThe flow has been updated successfully. Run the flow to make sure its working. Open flow",
+  "nativeErrorText": null,
+  "flowDetailsAfter": {
+    "status": "Off",
+    "modified": "Nov 27, 2026, 07:03 AM",
+    "modifiedAfter0450AM": true,
+    "created": "Nov 27, 2026, 02:35 AM",
+    "connectionsShown": ["Office 365 Outlook", "usuario@exemplo.com.br"],
+    "warnings": ["Flow checker: 'There's a potential problem with this flow. To see more details, open Flow checker.' (Warning badge)"],
+    "runHistoryShown": [
+      "Nov 27 04:51 AM - Test succeeded",
+      "Nov 27 03:50 AM - Test failed",
+      "Nov 27 02:38 AM - Test succeeded"
+    ]
+  },
+  "designer": {
+    "checked": false,
+    "reason": "Designer not opened. Direct /edit URL redirected to the My flows list. The details-page Edit control I clicked opened the Details form (Save/Cancel), not the designer. That form was not saved; the page was closed. Command-bar Edit was not located by selector.",
+    "actionsSeen": null,
+    "errorBadges": null
+  },
+  "screenshots": [
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>"
+  ],
+  "priorAttempts": [
+    "deployment-import-attempt-20261127-0958-simple-history.json: not imported (Import disabled until flow row explicitly reselected and saved)."
+  ],
+  "redactions": {
+    "credentials": true,
+    "cookies": true,
+    "tokens": true,
+    "headers": true,
+    "authenticationValues": true
+  }
+}

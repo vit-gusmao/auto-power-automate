@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "classification": "runtime-observed-power-automate-import-attempt",
+  "observedAtUtc": "2026-11-27T09:58:31Z",
+  "timezoneNote": "Filename uses UTC time (0958); the local-time suffix was not determined.",
+  "environment": {
+    "name": "Contoso (default)",
+    "id": "Default-00000000-0000-0000-0000-000000000000"
+  },
+  "package": {
+    "path": "D:\\Auto-Power-Automate\\flow-artifacts\\simple\\history.zip",
+    "sha256": "415a6711a30b57a6fdc0df4d638ab4e8419eeef6779785aad5d0416b438d971a",
+    "sha256Verified": true,
+    "packageName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE-POC-20261127-v2",
+    "requiredImportMode": "Update existing history flow"
+  },
+  "target": {
+    "flowId": "00000000-0000-0000-0000-000000000000",
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE"
+  },
+  "steps": [
+    "Opened https://make.powerautomate.com/environments/Default-00000000-0000-0000-0000-000000000000/flows/import in a new page (not My flows left-nav).",
+    "Import UI is rendered inside an iframe at make.powerapps.com; package uploaded via setInputFiles on input[type=file][accept=.zip] in that frame.",
+    "Upload completed: 'Your package was uploaded successfully.'",
+    "Flow row (OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE): Import setup dropdown already 'Update'; existing flow listed as match; panel Save was disabled (no change), panel closed with Cancel.",
+    "Outlook-Anexos row: Import setup 'Select during import'; selected connection 'Outlook-Anexos' in side panel; Save clicked (enabled).",
+    "OneDrive row: Import setup 'Select during import'; selected connection 'usuario@exemplo.com.br' in side panel; Save clicked (enabled).",
+    "Wizard Import button checked: still disabled after 15s wait. Final Import NOT clicked.",
+    "Flow was NOT run or tested. No designer open. No other flow touched. No new connections created."
+  ],
+  "mode": "Update",
+  "connectionsChosen": [
+    { "resource": "Office 365 Outlook Connection", "connectionName": "Outlook-Anexos", "selected": true },
+    { "resource": "OneDrive for Business Connection", "connectionName": "usuario@exemplo.com.br", "selected": true }
+  ],
+  "status": "not-imported",
+  "imported": false,
+  "nativeErrorText": null,
+  "uiBlockingState": "Wizard-level Import button (class btn-primary import-package-confirm) remained disabled after both connections were selected and saved. Related-resource icons show grey X markers (previously red) after selection. Cause not determined from DOM text.",
+  "flowDetailsAfter": "not captured (import not committed)",
+  "designerActionsSeen": "not captured (import not committed)",
+  "screenshots": [
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>"
+  ],
+  "priorAttempts": [
+    "run-2026-11-27T0955: stopped at flow row (no radio control; Setup is a dropdown).",
+    "run-2026-11-27T0956: stopped at Outlook row (connection item selected from background list, not side panel).",
+    "run-2026-11-27T0957: both connections selected, Import still disabled, stopped before commit."
+  ],
+  "redactions": {
+    "credentials": true,
+    "cookies": true,
+    "tokens": true,
+    "headers": true,
+    "authenticationValues": true
+  }
+}

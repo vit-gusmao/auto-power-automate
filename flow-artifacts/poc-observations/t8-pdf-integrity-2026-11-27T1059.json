@@ -1,0 +1,87 @@
+{
+  "tag": "t8-pdf-integrity-2026-11-27T1059",
+  "observedAtUtc": "2026-11-27T10:59:41.131Z",
+  "listing": {
+    "status": 200,
+    "totalFiles": 5,
+    "body": null,
+    "allNames": [
+      "20261127-015843_1_arte-da-guerra.pdf",
+      "20261127-015747_1_arte-da-guerra.pdf",
+      "20261127-015659_1_arte-da-guerra.pdf",
+      "20261127-015809_1_arte-da-guerra.pdf",
+      "20261127-015714_1_arte-da-guerra.pdf"
+    ]
+  },
+  "pdfs": [
+    {
+      "name": "20261127-015843_1_arte-da-guerra.pdf",
+      "declaredLength": "4155860",
+      "lastModified": "2026-11-27T10:15:38Z",
+      "httpStatus": 200,
+      "bytes": 4155860,
+      "head": "%PDF-1.5",
+      "headHex": "25 50 44 46 2d 31 2e 35",
+      "hasEOF": true,
+      "tailLen": 1024,
+      "sha256": "bdff8c16f97641e0a17e9f29cc28d6ad18b8e6c03bcddb2f7a5541c7c45b6544",
+      "lengthMatchesDeclared": false
+    },
+    {
+      "name": "20261127-015747_1_arte-da-guerra.pdf",
+      "declaredLength": "4155860",
+      "lastModified": "2026-11-27T10:15:29Z",
+      "httpStatus": 200,
+      "bytes": 4155860,
+      "head": "%PDF-1.5",
+      "headHex": "25 50 44 46 2d 31 2e 35",
+      "hasEOF": true,
+      "tailLen": 1024,
+      "sha256": "bdff8c16f97641e0a17e9f29cc28d6ad18b8e6c03bcddb2f7a5541c7c45b6544",
+      "lengthMatchesDeclared": false
+    },
+    {
+      "name": "20261127-015659_1_arte-da-guerra.pdf",
+      "declaredLength": "4155860",
+      "lastModified": "2026-11-27T10:15:20Z",
+      "httpStatus": 200,
+      "bytes": 4155860,
+      "head": "%PDF-1.5",
+      "headHex": "25 50 44 46 2d 31 2e 35",
+      "hasEOF": true,
+      "tailLen": 1024,
+      "sha256": "bdff8c16f97641e0a17e9f29cc28d6ad18b8e6c03bcddb2f7a5541c7c45b6544",
+      "lengthMatchesDeclared": false
+    },
+    {
+      "name": "20261127-015809_1_arte-da-guerra.pdf",
+      "declaredLength": "4155860",
+      "lastModified": "2026-11-27T10:15:34Z",
+      "httpStatus": 200,
+      "bytes": 4155860,
+      "head": "%PDF-1.5",
+      "headHex": "25 50 44 46 2d 31 2e 35",
+      "hasEOF": true,
+      "tailLen": 1024,
+      "sha256": "bdff8c16f97641e0a17e9f29cc28d6ad18b8e6c03bcddb2f7a5541c7c45b6544",
+      "lengthMatchesDeclared": false
+    },
+    {
+      "name": "20261127-015714_1_arte-da-guerra.pdf",
+      "declaredLength": "4155860",
+      "lastModified": "2026-11-27T10:15:25Z",
+      "httpStatus": 200,
+      "bytes": 4155860,
+      "head": "%PDF-1.5",
+      "headHex": "25 50 44 46 2d 31 2e 35",
+      "hasEOF": true,
+      "tailLen": 1024,
+      "sha256": "bdff8c16f97641e0a17e9f29cc28d6ad18b8e6c03bcddb2f7a5541c7c45b6544",
+      "lengthMatchesDeclared": false
+    }
+  ],
+  "pdfCount": 5,
+  "allIdentical": true,
+  "distinctHashes": 1,
+  "hashesReturned": 5
+}

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Runtime / browser profile (cookies and session data)
+mcp-playwright/.runtime/
+**/chrome-profile/
+
+# Build output
+dist/
+dist-review/
+
+# Python
+__pycache__/
+*.pyc
+
+# Secrets, logs and binaries
+.env
+.env.*
+*.log
+*.zip
+*.png

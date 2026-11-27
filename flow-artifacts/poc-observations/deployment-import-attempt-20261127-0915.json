@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "classification": "runtime-observed-power-automate-import-attempt",
+  "observedAtUtc": "2026-11-27T09:19:37.826Z",
+  "environment": {
+    "name": "Contoso (default)",
+    "id": "Default-00000000-0000-0000-0000-000000000000"
+  },
+  "package": {
+    "path": "D:\\Auto-Power-Automate\\flow-artifacts\\package-adapter\\outputs\\release-20261127-0915-history\\history-ac9235beaf132553.zip",
+    "sha256": "1322c67a4256296700438d0a1506735549b31f7ded02d507d3dd2cb289cee2ec",
+    "requiredImportMode": "Update existing history flow"
+  },
+  "target": {
+    "flowId": "00000000-0000-0000-0000-000000000000",
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE"
+  },
+  "setup": {
+    "modeSelected": "Update",
+    "existingFlowSelected": true,
+    "connections": [
+      {
+        "resource": "Office 365 Outlook Connection",
+        "connectionName": "Outlook-Anexos",
+        "selected": true
+      },
+      {
+        "resource": "OneDrive for Business Connection",
+        "connectionName": "usuario@exemplo.com.br",
+        "selected": true
+      }
+    ]
+  },
+  "result": {
+    "status": "failed",
+    "imported": false,
+    "flowRunStarted": false,
+    "nativeError": "Flow save failed with code 'InvalidTemplate' and message 'The template validation failed: 'The workflow parameters '$authentication, $connections' are not valid; they are not declared in the definition and therefore cannot be provided. The only declared parameters for this definition are ''.'.'.",
+    "nativeErrorCategory": "undeclared-workflow-parameters",
+    "uiMessage": "Import failed for one or more package resources. The flow resource could not be imported in Update mode."
+  },
+  "evidence": {
+    "source": "Power Automate import results and Import conflicts pane",
+    "screenshot": "D:\\Auto-Power-Automate\\mcp-playwright\\.runtime\\artifacts\\screenshot-1795771177827-e0a220.png",
+    "detailsCapturedBy": "bounded read-only visible-text observation of the import-conflict section"
+  },
+  "redactions": {
+    "credentials": true,
+    "cookies": true,
+    "tokens": true,
+    "headers": true,
+    "authenticationValues": true
+  }
+}

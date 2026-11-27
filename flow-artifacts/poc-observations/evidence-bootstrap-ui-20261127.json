@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "classification": "runtime-observed-read-only-onedrive-ui",
+  "observedAtUtc": "2026-11-27T08:22:56.792Z",
+  "accountDisplayName": "USUARIO",
+  "serviceOrigin": "https://contoso-my.sharepoint.com",
+  "scope": "My files/email-automacao/_controle",
+  "navigationEvidence": [
+    {
+      "step": "My files",
+      "uiText": "email-automacao; email-automacao-controle",
+      "note": "The target folder was opened. The sibling email-automacao-controle was not opened or modified."
+    },
+    {
+      "step": "email-automacao",
+      "uiText": "_auditoria; _controle"
+    },
+    {
+      "step": "email-automacao/_controle",
+      "uiText": "estado — 0 items; registro — 0 items",
+      "screenshot": "D:\\Auto-Power-Automate\\mcp-playwright\\.runtime\\artifacts\\screenshot-1795767752707-6d9b39.png"
+    }
+  ],
+  "folders": [
+    {
+      "path": "/email-automacao/_controle/estado",
+      "uiText": "This folder is empty. Drag and drop files here to access them from any device.",
+      "itemCount": 0,
+      "screenshot": "D:\\Auto-Power-Automate\\mcp-playwright\\.runtime\\artifacts\\screenshot-1795767776790-730f6d.png"
+    },
+    {
+      "path": "/email-automacao/_controle/registro",
+      "uiText": "This folder is empty. Drag and drop files here to access them from any device.",
+      "itemCount": 0,
+      "evidenceSource": "fresh OneDrive UI snapshot after opening registro from _controle"
+    }
+  ],
+  "rootControlFilesObserved": [],
+  "writesPerformed": false,
+  "redactions": {
+    "queryString": true,
+    "credentials": true,
+    "cookies": true,
+    "tokens": true
+  }
+}

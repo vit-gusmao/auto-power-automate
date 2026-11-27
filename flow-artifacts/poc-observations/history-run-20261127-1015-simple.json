@@ -1,0 +1,105 @@
+{
+  "flow": {
+    "displayName": "OUTLOOK_01_HISTORICO_ANEXOS_ONEDRIVE",
+    "id": "00000000-0000-0000-0000-000000000000",
+    "environment": "Default-00000000-0000-0000-0000-000000000000",
+    "detailsUrl": "https://make.powerautomate.com/environments/Default-00000000-0000-0000-0000-000000000000/flows/00000000-0000-0000-0000-000000000000/details",
+    "definitionSource": "flow-artifacts/simple/history-definition.json (modified 07:03 local, status Off before enable)"
+  },
+  "flowChecker": {
+    "observedVia": "details page, Flow checker panel (wide viewport), read-only, before enable",
+    "badgeOnDetailsPage": "There's a potential problem with this flow. To see more details, open Flow checker.",
+    "errors": 0,
+    "warnings": 1,
+    "warningText": "This flow is off",
+    "designerTopLevelActionsLive": "NOT CAPTURED - command-bar Edit was not reachable in the browser session (command bar horizontally scrolled, Edit not in DOM at tested widths). Top-level actions taken from the local definition file: Init_NextLink, Init_Saved, Init_Failed, Ate_acabar_paginas (Until), Compose_Resumo."
+  },
+  "enable": {
+    "method": "details page Enabled toggle (role=switch)",
+    "resultAfterReload": "Status On",
+    "enableAtUtc": "2026-11-27T10:11:07.203Z"
+  },
+  "baseline": {
+    "site": "https://contoso-my.sharepoint.com/personal/usuario_exemplo_com_br",
+    "folder": "/personal/usuario_exemplo_com_br/Documents/email-automacao",
+    "fileCount": 0,
+    "subfolders": [
+      { "name": "_controle", "itemCount": 2 },
+      { "name": "_auditoria", "itemCount": 1 }
+    ],
+    "observedAtUtc": "2026-11-27T10:12:00Z"
+  },
+  "run": {
+    "runId": "<RUN_ID>",
+    "runUrl": "https://make.powerautomate.com/environments/Default-00000000-0000-0000-0000-000000000000/flows/00000000-0000-0000-0000-000000000000/runs/<RUN_ID>",
+    "startedAtUtc": "2026-11-27T10:13:40.721Z",
+    "untilLoopLocalTime": "7:15:14 AM to 7:15:40 AM (Local time, UTC-3)",
+    "status": "Succeeded",
+    "statusMessage": "Your flow ran successfully.",
+    "untilDurationSeconds": 26,
+    "composeResumoOutput": "saved=5 failed=0",
+    "cancelled": false
+  },
+  "gate": {
+    "criteria": "at least 2 new files sampled; size > 0; not JSON envelope; magic bytes match extension",
+    "pollsWithinWindow": "poll every 20s, max 8 min; threshold >=3 files",
+    "filesSeenAtGate": 5,
+    "sampledFiles": 2,
+    "result": "PASS",
+    "cancelRequired": false
+  },
+  "sampledFiles": [
+    {
+      "name": "20261127-015843_1_arte-da-guerra.pdf",
+      "declaredLength": 4155860,
+      "downloadedBytes": 4155860,
+      "magic": "PDF (25 50 44 46 2d 31 2e 35 = %PDF-1.5)",
+      "jsonEnvelope": false
+    },
+    {
+      "name": "20261127-015747_1_arte-da-guerra.pdf",
+      "declaredLength": 4155860,
+      "downloadedBytes": 4155860,
+      "magic": "PDF (%PDF-1.5)",
+      "jsonEnvelope": false
+    }
+  ],
+  "finalFolderState": {
+    "observedAtUtc": "2026-11-27T10:15:40Z",
+    "fileCount": 5,
+    "files": [
+      { "name": "20261127-015843_1_arte-da-guerra.pdf", "bytes": 4155860, "magic": "PDF" },
+      { "name": "20261127-015747_1_arte-da-guerra.pdf", "bytes": 4155860, "magic": "PDF" },
+      { "name": "20261127-015659_1_arte-da-guerra.pdf", "bytes": 4155860, "magic": "PDF" },
+      { "name": "20261127-015809_1_arte-da-guerra.pdf", "bytes": 4155860, "magic": "PDF" },
+      { "name": "20261127-015714_1_arte-da-guerra.pdf", "bytes": 4155860, "magic": "PDF" }
+    ],
+    "subfolders": [
+      { "name": "_controle", "itemCount": 2 },
+      { "name": "_auditoria", "itemCount": 1 }
+    ]
+  },
+  "failures": {
+    "failedActionsInRun": "none observed in run view (Do block 3 actions, Until Succeeded, Compose Resumo Succeeded)",
+    "counterFailed": 0,
+    "createFileErrors": "none observed",
+    "oneDriveErrors": "none observed"
+  },
+  "notVerified": [
+    "Graph Get_Attachments size vs OneDrive file size per attachment (run drill-down of For_each_attachment not performed)",
+    "Whether 5 files with identical name stem and identical size are the same attachment repeated across messages (not verified against Graph)",
+    "Live designer top-level action list (see flowChecker.designerTopLevelActionsLive)"
+  ],
+  "screenshots": [
+    "D:\\Auto-Power-Automate\\flow-artifacts\\poc-observations\\..(not written here; screenshots kept in scratchpad pw folder)"
+  ],
+  "screenshotPaths": [
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>",
+    "<SCRATCHPAD>"
+  ],
+  "observedAtUtc": "2026-11-27T10:15:40Z"
+}
